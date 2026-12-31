@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- UNO 3-token emblem derived from readme-hero.png -->
+  <rect x="6" y="18" width="15" height="30" rx="4.5" fill="#2B726E"/>
+  <rect x="24.5" y="10" width="15" height="30" rx="4.5" fill="#BA5432"/>
+  <rect x="43" y="22" width="15" height="30" rx="4.5" fill="#D5A237"/>
+</svg>

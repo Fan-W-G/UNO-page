@@ -1,0 +1,22 @@
+# Raw source assets & local archives at project root (do not push 86GB raw /videos/ or >100MB zips)
+/videos/
+/ms_assets/
+/UNO_videos_separate/
+/UNO_videos_separate.zip
+/figure-check/
+/figure-check.zip
+/UNO-main/
+/UNO-main.zip
+/Abstract draft.md
+/introduction.tex
+/igrape_Logo
+.DS_Store
+*.tmp.mp4
+
+# Unpublished manuscript figures not shown on the public project page
+/static/images/readme-hero.png
+/static/images/figures/figure1.*
+/static/images/figures/figure3.*
+/static/images/figures/figure4.*
+/static/images/figures/figure5.*
+/static/images/figures/figure6.*

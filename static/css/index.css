@@ -1,0 +1,461 @@
+/* ==========================================================================
+   UNO Project Page Stylesheet
+   - Dual-card synchronized video showcase + cover-thumbnail dock
+   - Clean academic typography (CogNav / Nerfies heritage)
+   ========================================================================== */
+
+body {
+  font-family: 'Noto Sans', sans-serif;
+  color: #4a4a4a;
+  background-color: #ffffff;
+}
+
+/* Hero Typography */
+.title.is-1.publication-title {
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #363636;
+}
+
+.publication-authors {
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 1.1rem !important;
+  line-height: 1.6;
+}
+
+.publication-authors a {
+  color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+  text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+  margin: 0 4px;
+}
+
+.eql-cntrb {
+  display: block;
+  margin-top: 4px;
+  color: #666666;
+}
+
+/* iGrape Lab Logo */
+.lab-logo-block {
+  margin: 12px auto 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lab-logo-block img {
+  height: 68px;
+  width: auto;
+  display: block;
+}
+
+.footer-lab-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 1rem;
+}
+
+.footer-lab-row img {
+  height: 44px;
+  width: auto;
+}
+
+/* Action Pill Buttons */
+.publication-links {
+  margin-top: 0.5rem;
+}
+
+.link-block {
+  display: inline-block;
+  margin: 5px 3px;
+}
+
+.link-block .button.is-dark {
+  background-color: #363636;
+  color: #ffffff;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.link-block .button.is-dark:hover {
+  background-color: #242424;
+}
+
+.link-block .button.is-pending-link {
+  opacity: 0.82;
+}
+
+/* ==========================================================================
+   Dual-Card Video Showcase + Floating Cover-Thumbnail Dock
+   ========================================================================== */
+.showcase-section {
+  padding: 1.6rem 1.25rem 1.8rem;
+}
+
+.showcase-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.showcase-heading {
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  color: #363636;
+  margin-bottom: 1.1rem !important;
+}
+
+.dual-video-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.dual-video-card {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0f1115;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+}
+
+.dual-video-card.is-light-card {
+  background: #ffffff;
+  border: 1px solid #e3e7ed;
+}
+
+.dual-video-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dual-video-card.is-light-card video {
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.video-corner-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 4;
+  background: rgba(22, 24, 29, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  padding: 5px 11px;
+  border-radius: 6px;
+  text-align: left;
+  pointer-events: none;
+  line-height: 1.25;
+}
+
+.dual-video-card.is-light-card .video-corner-badge {
+  background: rgba(74, 79, 88, 0.72);
+}
+
+.badge-main {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Subtle pause indicator when user clicks to pause */
+.dual-showcase.is-user-paused .dual-video-card::after {
+  content: '❚❚';
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  background: rgba(22, 24, 29, 0.65);
+  color: #ffffff;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+/* Floating white rounded cover-thumbnail dock */
+.thumb-dock-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.thumb-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #ebeff4;
+  border-radius: 16px;
+  padding: 9px 14px;
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.06);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.thumb-item {
+  position: relative;
+  width: 106px;
+  height: 60px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  background: #181b20;
+  flex-shrink: 0;
+  opacity: 0.74;
+  transition: width 0.22s cubic-bezier(0.25, 0.8, 0.25, 1),
+              height 0.22s cubic-bezier(0.25, 0.8, 0.25, 1),
+              opacity 0.18s ease,
+              transform 0.18s ease,
+              box-shadow 0.22s ease;
+}
+
+.thumb-item:hover {
+  opacity: 0.96;
+  transform: translateY(-1px);
+}
+
+.thumb-item.is-active {
+  width: 136px;
+  height: 76px;
+  border-radius: 11px;
+  opacity: 1;
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.11);
+}
+
+.thumb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Bottom white indicator / progress bar on active thumbnail */
+.thumb-progress {
+  display: none;
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.36);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.thumb-item.is-active .thumb-progress {
+  display: block;
+}
+
+.thumb-progress-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 99px;
+  transform-origin: left center;
+  transform: scaleX(0.25);
+}
+
+/* ==========================================================================
+   Contributions, Abstract, Method Overview & BibTeX
+   ========================================================================== */
+.text-image-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 1.25rem !important;
+}
+
+.text-image-container img {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+.text-image-container p {
+  margin: 0;
+}
+
+.contributions-list {
+  text-align: justify;
+  list-style-position: outside;
+  font-size: 16px;
+  list-style-type: disc;
+  margin-left: 1.5em;
+}
+
+.contributions-list li {
+  margin-bottom: 0.65rem;
+  line-height: 1.55;
+}
+
+.paper-figure-wrapper {
+  max-width: 900px;
+  margin: 1rem auto 0.75rem;
+}
+
+.paper-figure-wrapper img,
+.center-image {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.zoomable-figure {
+  cursor: zoom-in;
+  transition: box-shadow 0.2s ease;
+}
+
+.zoomable-figure:hover {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.09);
+}
+
+.figure-caption {
+  margin-top: 0.85rem;
+  font-size: 0.96rem;
+  color: #4a4a4a;
+  line-height: 1.55;
+}
+
+/* Lightbox modal */
+.uno-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 20, 24, 0.88);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+
+.uno-lightbox.is-open {
+  display: flex;
+}
+
+.uno-lightbox img {
+  max-width: 96vw;
+  max-height: 94vh;
+  object-fit: contain;
+  border-radius: 8px;
+  padding: 14px;
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.uno-lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uno-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* BibTeX */
+.bibtex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.bibtex-header .title {
+  margin-bottom: 0 !important;
+}
+
+#BibTeX pre {
+  background-color: #f5f5f5;
+  color: #4a4a4a;
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+  font-size: 0.875em;
+  overflow-x: auto;
+}
+
+/* Toast notification */
+.uno-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #363636;
+  color: #ffffff;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 60;
+}
+
+.uno-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer {
+  background-color: #fafafa;
+  padding: 2.5rem 1.5rem 4.5rem;
+}
+
+@media screen and (max-width: 768px) {
+  .title.is-1.publication-title {
+    font-size: 1.85rem;
+  }
+
+  .dual-video-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .thumb-item {
+    width: 84px;
+    height: 48px;
+  }
+
+  .thumb-item.is-active {
+    width: 108px;
+    height: 61px;
+  }
+}

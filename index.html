@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Unified Object Tokens for Versatile 3D Scene Understanding">
+  <meta property="og:title" content="Unified Object Tokens for Versatile 3D Scene Understanding"/>
+  <meta property="og:description" content="Unified Object Tokens for Versatile 3D Scene Understanding"/>
+  <meta property="og:image" content="static/images/figures/figure2.png"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Unified Object Tokens for Versatile 3D Scene Understanding</title>
+  <link rel="icon" type="image/svg+xml" href="static/images/uno-icon.svg">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+
+  <!-- 1. HERO HEADER -->
+  <section class="hero">
+    <div class="hero-body" style="padding-bottom: 1rem;">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+
+            <h1 class="title is-1 publication-title">
+              Unified Object Tokens for Versatile 3D Scene Understanding
+            </h1>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://github.com/Fan-W-G" target="_blank">Wengang Fan</a><sup>*</sup>,&nbsp;
+              </span>
+              <span class="author-block">
+                <a href="https://github.com/yhancao" target="_blank">Yihan Cao</a><sup>*</sup>,&nbsp;
+              </span>
+              <span class="author-block">
+                <a href="https://renjiaoyi.github.io/" target="_blank">Renjiao Yi</a>,&nbsp;
+              </span>
+              <span class="author-block">
+                <a href="https://www.zhuchenyang.net/" target="_blank">Chenyang Zhu</a><sup>†</sup>
+              </span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">College of Computer Science and Technology, National University of Defense Technology</span>
+              <span class="eql-cntrb"><small><sup>*</sup>Indicates Equal Contribution, <sup>†</sup>Indicates Corresponding Author.</small></span>
+            </div>
+
+            <div class="lab-logo-block">
+              <img src="static/images/igrape-logo.svg" alt="iGrape Lab">
+            </div>
+
+            <div class="column has-text-centered" style="padding-top: 0.4rem; padding-bottom: 0;">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="#"
+                     data-pending-asset="Paper will be available soon."
+                     class="external-link button is-normal is-rounded is-dark is-pending-link">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://github.com/Fan-W-G/UNO" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://huggingface.co/spaces/Fanwg21/UNO-Studio" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon" style="font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; font-style: normal;">🤗</span>
+                    <span>Demo</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://huggingface.co/Fanwg21/UNO-1-Studio-weights" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-cubes"></i></span>
+                    <span>HF Weights</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://modelscope.cn/models/fanwg666/UNO" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-database"></i></span>
+                    <span>ModelScope</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. VIDEO SHOWCASE 1: BOX -->
+  <section class="showcase-section">
+    <div class="showcase-container has-text-centered">
+      <h2 class="title is-3 showcase-heading">3D Object Perception in Complex Scenes</h2>
+
+      <div id="showcase-box" class="dual-showcase">
+        <div class="dual-video-grid">
+          <div class="dual-video-card">
+            <div class="video-corner-badge">
+              <span class="badge-main badge-left-main">Input Video</span>
+            </div>
+            <video class="video-left" muted playsinline preload="metadata"></video>
+          </div>
+          <div class="dual-video-card is-light-card">
+            <div class="video-corner-badge">
+              <span class="badge-main badge-right-main">3D Object Boxes</span>
+            </div>
+            <video class="video-right" muted playsinline preload="metadata"></video>
+          </div>
+        </div>
+
+        <div class="thumb-dock-wrap">
+          <div class="thumb-dock" role="tablist" aria-label="3D Object Perception Scenes">
+            <button class="thumb-item is-active" type="button"
+                    data-left="static/videos/box/01_porsche_left.mp4"
+                    data-right="static/videos/box/01_porsche_right.mp4">
+              <img src="static/images/thumbs/box_01_porsche.webp" alt="Scene 1">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/box/02_museum_left.mp4"
+                    data-right="static/videos/box/02_museum_right.mp4">
+              <img src="static/images/thumbs/box_02_museum.webp" alt="Scene 2">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/box/03_furniture_left.mp4"
+                    data-right="static/videos/box/03_furniture_right.mp4">
+              <img src="static/images/thumbs/box_03_furniture.webp" alt="Scene 3">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/box/04_bike_left.mp4"
+                    data-right="static/videos/box/04_bike_right.mp4">
+              <img src="static/images/thumbs/box_04_bike.webp" alt="Scene 4">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/box/05_wood_left.mp4"
+                    data-right="static/videos/box/05_wood_right.mp4">
+              <img src="static/images/thumbs/box_05_wood.webp" alt="Scene 5">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/box/06_yacht_left.mp4"
+                    data-right="static/videos/box/06_yacht_right.mp4">
+              <img src="static/images/thumbs/box_06_yacht.webp" alt="Scene 6">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. VIDEO SHOWCASE 2: ATTENTION -->
+  <section class="showcase-section">
+    <div class="showcase-container has-text-centered">
+      <h2 class="title is-3 showcase-heading">Cross-View Object Token Attention</h2>
+
+      <div id="showcase-attention" class="dual-showcase">
+        <div class="dual-video-grid">
+          <div class="dual-video-card">
+            <div class="video-corner-badge">
+              <span class="badge-main badge-left-main">Input Video</span>
+            </div>
+            <video class="video-left" muted playsinline preload="none"></video>
+          </div>
+          <div class="dual-video-card">
+            <div class="video-corner-badge">
+              <span class="badge-main badge-right-main">Token Attention</span>
+            </div>
+            <video class="video-right" muted playsinline preload="none"></video>
+          </div>
+        </div>
+
+        <div class="thumb-dock-wrap">
+          <div class="thumb-dock" role="tablist" aria-label="Object Token Attention Scenes">
+            <button class="thumb-item is-active" type="button"
+                    data-left="static/videos/attention/01_dusk_dining_left.mp4"
+                    data-right="static/videos/attention/01_dusk_dining_right.mp4">
+              <img src="static/images/thumbs/attention_01_dusk_dining.webp" alt="Attention 1">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/attention/02_amber_screens_left.mp4"
+                    data-right="static/videos/attention/02_amber_screens_right.mp4">
+              <img src="static/images/thumbs/attention_02_amber_screens.webp" alt="Attention 2">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/attention/03_curtain_pass_left.mp4"
+                    data-right="static/videos/attention/03_curtain_pass_right.mp4">
+              <img src="static/images/thumbs/attention_03_curtain_pass.webp" alt="Attention 3">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/attention/04_five_bottles_left.mp4"
+                    data-right="static/videos/attention/04_five_bottles_right.mp4">
+              <img src="static/images/thumbs/attention_04_five_bottles.webp" alt="Attention 4">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/attention/05_blue_red_row_left.mp4"
+                    data-right="static/videos/attention/05_blue_red_row_right.mp4">
+              <img src="static/images/thumbs/attention_05_blue_red_row.webp" alt="Attention 5">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/attention/06_crystal_light_left.mp4"
+                    data-right="static/videos/attention/06_crystal_light_right.mp4">
+              <img src="static/images/thumbs/attention_06_crystal_light.webp" alt="Attention 6">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. VIDEO SHOWCASE 3: REAL-WORLD NAV -->
+  <section class="showcase-section">
+    <div class="showcase-container has-text-centered">
+      <h2 class="title is-3 showcase-heading">Real-World Navigation &amp; Embodied QA</h2>
+
+      <div id="showcase-nav" class="dual-showcase">
+        <div class="dual-video-grid">
+          <div class="dual-video-card">
+            <div class="video-corner-badge">
+              <span class="badge-main badge-left-main">Real-World Scene</span>
+            </div>
+            <video class="video-left" muted playsinline preload="none"></video>
+          </div>
+          <div class="dual-video-card">
+            <div class="video-corner-badge">
+              <span class="badge-main badge-right-main">3D Object Boxes</span>
+            </div>
+            <video class="video-right" muted playsinline preload="none"></video>
+          </div>
+        </div>
+
+        <div class="thumb-dock-wrap">
+          <div class="thumb-dock" role="tablist" aria-label="Real-World Navigation Scenes">
+            <button class="thumb-item is-active" type="button"
+                    data-left="static/videos/nav/01_kitchen_left.mp4?v=2"
+                    data-right="static/videos/nav/01_kitchen_right.mp4?v=2">
+              <img src="static/images/thumbs/nav_01_kitchen.webp?v=2" alt="Navigation 1">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/nav/02_jugs_left.mp4?v=3"
+                    data-right="static/videos/nav/02_jugs_right.mp4?v=3">
+              <img src="static/images/thumbs/nav_02_jugs.webp?v=3" alt="Navigation 2">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/nav/03_kettle_left.mp4?v=3"
+                    data-right="static/videos/nav/03_kettle_right.mp4?v=3">
+              <img src="static/images/thumbs/nav_03_kettle.webp?v=3" alt="Navigation 3">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/nav/04_inventory_left.mp4"
+                    data-right="static/videos/nav/04_inventory_right.mp4">
+              <img src="static/images/thumbs/nav_04_inventory.webp" alt="Navigation 4">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/nav/05_corridor_left.mp4"
+                    data-right="static/videos/nav/05_corridor_right.mp4">
+              <img src="static/images/thumbs/nav_05_corridor.webp" alt="Navigation 5">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/nav/06_patrol_left.mp4"
+                    data-right="static/videos/nav/06_patrol_right.mp4">
+              <img src="static/images/thumbs/nav_06_patrol.webp" alt="Navigation 6">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. VIDEO SHOWCASE 4: LIBERO-PLUS -->
+  <section class="showcase-section" style="padding-bottom: 2.2rem;">
+    <div class="showcase-container has-text-centered">
+      <h2 class="title is-3 showcase-heading">Robotic Manipulation on LIBERO-Plus</h2>
+
+      <div id="showcase-libero" class="dual-showcase">
+        <div class="dual-video-grid">
+          <div class="dual-video-card">
+            <div class="video-corner-badge">
+              <span class="badge-main badge-left-main">Baseline</span>
+            </div>
+            <video class="video-left" data-use-poster="false" muted playsinline preload="none"></video>
+          </div>
+          <div class="dual-video-card">
+            <div class="video-corner-badge">
+              <span class="badge-main badge-right-main">With UNO</span>
+            </div>
+            <video class="video-right" muted playsinline preload="none"></video>
+          </div>
+        </div>
+
+        <div class="thumb-dock-wrap">
+          <div class="thumb-dock" role="tablist" aria-label="LIBERO-Plus Manipulation Scenes">
+            <button class="thumb-item is-active" type="button"
+                    data-left="static/videos/libero/01_camera_shift_left.mp4"
+                    data-right="static/videos/libero/01_camera_shift_right.mp4"
+                    data-left-main="Baseline"
+                    data-right-main="With UNO">
+              <img src="static/images/thumbs/libero_01_camera_shift.webp" alt="Manipulation 1">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/libero/02_layout_add_left.mp4"
+                    data-right="static/videos/libero/02_layout_add_right.mp4"
+                    data-left-main="Baseline"
+                    data-right-main="With UNO">
+              <img src="static/images/thumbs/libero_02_layout_add.webp" alt="Manipulation 2">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/libero/03_layout_move_left.mp4"
+                    data-right="static/videos/libero/03_layout_move_right.mp4"
+                    data-left-main="Baseline"
+                    data-right-main="With UNO">
+              <img src="static/images/thumbs/libero_03_layout_move.webp" alt="Manipulation 3">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/libero/04_token_swap_left.mp4"
+                    data-right="static/videos/libero/04_token_swap_right.mp4"
+                    data-left-main="Original Token"
+                    data-right-main="Edited Token">
+              <img src="static/images/thumbs/libero_04_token_swap.webp" alt="Manipulation 4">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/libero/05_nominal_left.mp4"
+                    data-right="static/videos/libero/05_nominal_right.mp4"
+                    data-left-main="Nominal Camera"
+                    data-right-main="Nominal Layout">
+              <img src="static/images/thumbs/libero_05_nominal.webp" alt="Manipulation 5">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONTRIBUTIONS -->
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column is-four-fifths">
+            <div class="text-image-container title is-3">
+              <img src="static/images/uno-icon.svg" alt="UNO Icon">
+              <p>Contributions</p>
+            </div>
+            <div class="content">
+              <ul class="contributions-list">
+                <li><b>Biologically Inspired Object-Anchored Paradigm:</b> Inspired by how human vision organizes scenes directly into <em>object files</em> without explicit 3D point or voxel reconstruction, UNO directly estimates <b>object tokens</b> from unposed multi-view RGB images and resolves the circular dependency between grouping observations (<em>where</em>) and delineating objects (<em>what</em>) via an object-level form of expectation–maximization (EM).</li>
+                <li><b>Iterative Binding &amp; Adaptive Refinement (GSCB &amp; OARR):</b> UNO alternates between <b>Geometry–Semantic Cross-View Binding (GSCB, E-step)</b> to soft-group multi-view proposals into object anchors without NMS, and <b>Object-guided Adaptive Retrieval and Refinement (OARR, M-step)</b> equipped with a lightweight gain head for adaptive per-object early stopping and an extensible attribute head.</li>
+                <li><b>5.2× Precision in RGB-Only 3D Object Perception:</b> Across CA-1M, ScanNet++, and NymeriaPlus, UNO achieves <b>5.2×</b> the average detection precision of the strongest RGB-input baseline at <b>36% higher throughput</b>—even outperforming detectors that require extra depth maps and camera poses.</li>
+                <li><b>Unified Representational Units for Embodied Intelligence:</b> Integrated directly without decoding into <b>8 embodied methods across 7 tasks</b> (navigation, embodied QA, and manipulation), UNO object tokens deliver <b>2.5×</b> the average downstream gain of explicit 3D boxes alone—surpassing full-data navigation baselines with <b>half the training data</b>, reducing VLM spatial QA errors by <b>63.4%</b>, and improving manipulation generalization by <b>+16.2%</b> under unseen camera viewpoints and <b>+8.6%</b> under novel object layouts.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ABSTRACT -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Embodied intelligence requires robots to perceive and act in real scenes as humans do. We find human brains directly interpret scenes as structured object files, rather than pixels or 3D points. Humans gain the ability to build object files while perceiving 3D scenes, from numerous tasks in lifelong learning. It indicates that point-level reconstruction in existing 3D perception approaches may be unnecessary. Taking objects as units entails a circular dependency: delineating an object requires knowing its observations, yet grouping observations requires knowing the object. Human vision resolves it through recurrent interaction between grouping and object representation. Following this principle, we introduce <b>UNO</b>, which directly estimates object tokens from multi-view RGB images, then iteratively optimizes them by alternating observation binding and adaptive refinement, resulting in an object-level form of expectation–maximization. The tokens anchor multi-view fusion and serve as clues for downstream tasks. Without decoding, they substantially improve navigation and manipulation with policy models; after decoding, they significantly outperform existing detectors, even those with extra depth and poses, showing the superiority of UNO.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. METHOD OVERVIEW -->
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column is-four-fifths">
+            <div class="content">
+              <h2 class="title is-3">Method Overview</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-figure-wrapper">
+          <img src="static/images/figures/figure2.webp"
+               data-full-src="static/images/figures/figure2.png"
+               alt="Overview of UNO"
+               class="center-image zoomable-figure"
+               loading="lazy">
+        </div>
+
+        <div class="columns is-centered">
+          <div class="column is-four-fifths">
+            <div class="level-set has-text-justified">
+              <p class="figure-caption has-text-justified">
+                <b>The overview of UNO.</b>
+                <b>(a)</b> Given <em>N</em> unposed RGB images, semantic and geometric encoders extract view-level features while a proposal head produces 2D object proposals. UNO alternates between GSCB (E-step) and OARR (M-step) over scene visual context to produce 256-D object tokens.
+                <b>(b)</b> <b>Geometry–Semantic Cross-View Binding (GSCB)</b> combines cross-view geometric attention evidence with category and instance semantic evidence to soft-group proposals into object anchors without NMS, updating a spatial binding prior across rounds.
+                <b>(c)</b> <b>Object-guided Adaptive Retrieval and Refinement (OARR)</b> attends over multi-view context to weight patch contributions per token, guided by a lightweight <b>gain head</b> that halts updates early once predicted localization gain saturates.
+                <b>(d)</b> Learned object tokens support both explicit readouts (3D OBB, category, attributes, states/relations) and implicit direct conditioning for downstream policies.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. BIBTEX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button id="copy-bibtex-btn" class="button is-small is-light" type="button">
+          <span class="icon"><i class="far fa-copy"></i></span>
+          <span>Copy</span>
+        </button>
+      </div>
+      <pre><code id="bibtex-code">@misc{fan2026uno,
+  title  = {Unified Object Tokens for Versatile 3D Scene Understanding},
+  author = {Fan, Wengang and Cao, Yihan and Yi, Renjiao and Zhu, Chenyang},
+  year   = {2026},
+  url    = {https://github.com/Fan-W-G/UNO}
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- 10. FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="footer-lab-row">
+            <img src="static/images/igrape-logo.svg" alt="iGrape Lab">
+          </div>
+          <div class="content has-text-centered">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              Licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="uno-lightbox" class="uno-lightbox" role="dialog" aria-modal="true" aria-label="Full resolution figure view">
+    <button id="uno-lightbox-close" class="uno-lightbox-close" type="button" aria-label="Close">&times;</button>
+    <img id="uno-lightbox-img" src="" alt="">
+  </div>
+
+  <div id="uno-toast" class="uno-toast" role="status" aria-live="polite"></div>
+
+  <script src="static/js/index.js"></script>
+</body>
+</html>
