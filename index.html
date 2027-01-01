@@ -70,14 +70,6 @@
                 </span>
 
                 <span class="link-block">
-                  <a href="#overview-video"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-play-circle"></i></span>
-                    <span>Video</span>
-                  </a>
-                </span>
-
-                <span class="link-block">
                   <a href="https://github.com/Fan-W-G/UNO" target="_blank"
                      class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fab fa-github"></i></span>
@@ -337,18 +329,18 @@
     </div>
   </section>
 
-  <!-- 5. VIDEO SHOWCASE 4: MANIPULATION UNDER CAMERA & LAYOUT SHIFTS (SIM + REAL-WORLD FRANKA) -->
+  <!-- 5. VIDEO SHOWCASE 4: MANIPULATION UNDER CAMERA & LAYOUT PERTURBATIONS (SIM + REAL-WORLD FRANKA) -->
   <section class="showcase-section" style="padding-bottom: 2.2rem;">
     <div class="showcase-container has-text-centered">
       <div class="text-image-container title is-3">
         <img src="static/images/uno-icon.svg" alt="UNO Icon">
-        <span>Manipulation under Camera &amp; Layout Shifts</span>
+        <span>Manipulation under Camera &amp; Layout Perturbations</span>
       </div>
 
       <div id="showcase-libero" class="dual-showcase">
         <div class="manip-meta-bar">
           <div class="manip-active-shift">
-            <span class="manip-shift-title">Camera Shift</span>
+            <span class="manip-shift-title">Camera Perturbations</span>
             <span class="manip-env-pill">Simulation</span>
           </div>
           <div class="manip-legend" aria-label="Annotation Legend">
@@ -376,16 +368,16 @@
         </div>
 
         <div class="thumb-dock-wrap">
-          <div class="thumb-dock" role="tablist" aria-label="Camera and Layout Shift Manipulation Scenes">
+          <div class="thumb-dock" role="tablist" aria-label="Camera and Layout Perturbations Manipulation Scenes">
             <button class="thumb-item is-active" type="button"
                     data-left="static/videos/libero/01_camera_shift_left.mp4?v=5"
                     data-right="static/videos/libero/01_camera_shift_right.mp4?v=5"
                     data-left-main="Baseline"
                     data-right-main="+ UNO"
-                    data-shift-title="Camera Shift"
+                    data-shift-title="Camera Perturbations"
                     data-shift-env="Simulation"
                     data-speed="1×">
-              <img src="static/images/thumbs/libero_01_camera_shift.webp?v=5" alt="Camera Shift (Simulation)">
+              <img src="static/images/thumbs/libero_01_camera_shift.webp?v=5" alt="Camera Perturbations (Simulation)">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
@@ -394,10 +386,10 @@
                     data-right="static/videos/libero/02_layout_move_right.mp4?v=5"
                     data-left-main="Baseline"
                     data-right-main="+ UNO"
-                    data-shift-title="Layout Shift"
+                    data-shift-title="Layout Perturbations"
                     data-shift-env="Simulation"
                     data-speed="1×">
-              <img src="static/images/thumbs/libero_02_layout_move.webp?v=5" alt="Layout Shift (Simulation)">
+              <img src="static/images/thumbs/libero_02_layout_move.webp?v=5" alt="Layout Perturbations (Simulation)">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
@@ -406,10 +398,10 @@
                     data-right="static/videos/libero/03_franka_camera_right.mp4?v=5"
                     data-left-main="Baseline"
                     data-right-main="+ UNO"
-                    data-shift-title="Camera Shift"
+                    data-shift-title="Camera Perturbations"
                     data-shift-env="Real Robot"
                     data-speed="1.5×">
-              <img src="static/images/thumbs/libero_03_franka_camera.webp?v=5" alt="Camera Shift (Real Robot)">
+              <img src="static/images/thumbs/libero_03_franka_camera.webp?v=5" alt="Camera Perturbations (Real Robot)">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
@@ -418,10 +410,10 @@
                     data-right="static/videos/libero/04_franka_layout_right.mp4?v=5"
                     data-left-main="Baseline"
                     data-right-main="+ UNO"
-                    data-shift-title="Layout Shift"
+                    data-shift-title="Layout Perturbations"
                     data-shift-env="Real Robot"
                     data-speed="1.5×">
-              <img src="static/images/thumbs/libero_04_franka_layout.webp?v=5" alt="Layout Shift (Real Robot)">
+              <img src="static/images/thumbs/libero_04_franka_layout.webp?v=5" alt="Layout Perturbations (Real Robot)">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
@@ -430,10 +422,10 @@
                     data-right="static/videos/libero/05_layout_add_right.mp4?v=5"
                     data-left-main="Baseline"
                     data-right-main="+ UNO"
-                    data-shift-title="Layout Shift"
+                    data-shift-title="Layout Perturbations"
                     data-shift-env="Simulation"
                     data-speed="1×">
-              <img src="static/images/thumbs/libero_05_layout_add.webp?v=5" alt="Layout Shift (Simulation)">
+              <img src="static/images/thumbs/libero_05_layout_add.webp?v=5" alt="Layout Perturbations (Simulation)">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
@@ -521,7 +513,7 @@
                 <li><b>Brain-Inspired Object-Anchored 3D Perception without Explicit Reconstruction:</b> Motivated by how dorsal and ventral pathways in human vision form coherent <em>object files</em> (as in IT cortex) without building dense 3D point or voxel maps, UNO takes <b>objects themselves as anchors</b> and resolves the circular dependency between grouping observations (<em>where</em>) and delineating objects (<em>what</em>) via a learned object-level expectation–maximization (EM) loop from unposed multi-view RGB images alone.</li>
                 <li><b>Joint Cross-View Binding, Adaptive Refinement &amp; Attribute Binding (GSCB &amp; OARR):</b> <b>Geometry–Semantic Cross-View Binding (GSCB, E step)</b> groups 2D proposals across views into scene-adaptive object tokens—yielding linearly readable cross-view identity (<b>90.2%</b> balanced accuracy) and cutting merge errors on touching same-class objects from <b>13.0%</b> (3D NMS) to <b>2.1%</b>. <b>Object-guided Adaptive Retrieval and Refinement (OARR, M step)</b> aggregates multi-view patch evidence with a learned <b>gain head</b> for per-object early stopping within six rounds, supporting extensible readouts of 3D boxes, categories, attributes, and inter-object relations.</li>
                 <li><b>5.2× Accuracy and High Throughput in RGB-Only 3D Localization:</b> Across CA-1M, ScanNet++, and NymeriaPlus, UNO reaches <b>35.3%</b> overall mAP from unposed RGB images alone—<b>5.2×</b> the mAP and <b>2.3×</b> the throughput (<b>19.0</b> images/s on a single A100 GPU) of the strongest RGB-only baseline (IGGT), while more than doubling the mAP at <b>1.36×</b> the throughput of the strongest point-cloud baseline (Boxer, even excluding pose estimation and reconstruction time).</li>
-                <li><b>Unified Object Clues Linking Perception, Decision-Making, and Action:</b> Integrated into <b>8 embodied methods across 7 tasks</b> on simulated benchmarks and real Unitree Go2 &amp; Franka robots, UNO object tokens deliver <b>2.5×</b> the downstream gain of explicit 3D boxes alone—improving all 18 navigation and EQA comparisons, surpassing full-data navigation policies with <b>only half the training data</b> (<b>40.8%</b> vs. <b>39.2%</b> mean SPL), raising commercial VLM accuracy on 1,000 real-robot questions to <b>92.1–94.6%</b>, and boosting manipulation success under <b>camera shifts</b> (<b>+11.8 pp</b> mean, up to <b>+16.2 pp</b>; <b>7.1×</b> vs. 3D boxes) and <b>layout shifts</b> (<b>+5.6 pp</b> mean, <b>+8.6 pp</b> when targets move), with causal token-swap interventions confirming that policies select targets directly via object tokens.</li>
+                <li><b>Unified Object Clues Linking Perception, Decision-Making, and Action:</b> Integrated into <b>8 embodied methods across 7 tasks</b> on simulated benchmarks and real Unitree Go2 &amp; Franka robots, UNO object tokens deliver <b>2.5×</b> the downstream gain of explicit 3D boxes alone—improving all 18 navigation and EQA comparisons, surpassing full-data navigation policies with <b>only half the training data</b> (<b>40.8%</b> vs. <b>39.2%</b> mean SPL), raising commercial VLM accuracy on 1,000 real-robot questions to <b>92.1–94.6%</b>, and boosting manipulation success under <b>camera perturbations</b> (<b>+11.8 pp</b> mean, up to <b>+16.2 pp</b>; <b>7.1×</b> vs. 3D boxes) and <b>layout perturbations</b> (<b>+5.6 pp</b> mean, <b>+8.6 pp</b> when targets move), with causal token-swap interventions confirming that policies select targets directly via object tokens.</li>
               </ul>
             </div>
           </div>
