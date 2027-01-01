@@ -1,4 +1,4 @@
-# Unified Object Tokens for Versatile 3D Scene Understanding
+# UNO: Unified Object Tokens for Versatile 3D Scene Understanding
 
 Official project page repository for **Unified Object Tokens for Versatile 3D Scene Understanding (UNO)**.
 
