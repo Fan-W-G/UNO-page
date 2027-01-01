@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=4">
+  <link rel="stylesheet" href="static/css/index.css?v=5">
 </head>
 <body>
 
@@ -70,6 +70,14 @@
                 </span>
 
                 <span class="link-block">
+                  <a href="#overview-video"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-play-circle"></i></span>
+                    <span>Video</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
                   <a href="https://github.com/Fan-W-G/UNO" target="_blank"
                      class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fab fa-github"></i></span>
@@ -103,6 +111,31 @@
               </div>
             </div>
 
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1.5 OVERVIEW PROMO VIDEO (RESERVED PLACEHOLDER) -->
+  <section id="overview-video" class="showcase-section overview-video-section">
+    <div class="showcase-container has-text-centered">
+      <div class="text-image-container title is-3">
+        <img src="static/images/uno-icon.svg" alt="UNO Icon">
+        <span>Overview Video</span>
+      </div>
+
+      <div class="overview-video-wrap">
+        <!-- Drop-in ready: once static/videos/overview.mp4 is ready, replace .overview-video-placeholder with:
+             <video class="overview-video-player" controls playsinline preload="metadata" poster="static/images/figures/figure1.webp">
+               <source src="static/videos/overview.mp4" type="video/mp4">
+             </video>
+        -->
+        <div class="overview-video-placeholder" role="region" aria-label="Overview Video Placeholder">
+          <img class="overview-placeholder-bg" src="static/images/figures/figure1.webp" alt="">
+          <div class="overview-placeholder-overlay">
+            <span class="overview-play-ring"><i class="fas fa-play"></i></span>
+            <span class="overview-placeholder-title">Overview Video · Coming Soon</span>
           </div>
         </div>
       </div>
@@ -190,7 +223,7 @@
     </div>
   </section>
 
-  <!-- 3. VIDEO SHOWCASE 2: SINGLE-VIEW INTERACTIVE OBJECT TOKEN ATTENTION -->
+  <!-- 3. VIDEO SHOWCASE 2: 6-SCENE INTERACTIVE OBJECT TOKEN ATTENTION -->
   <section class="showcase-section">
     <div class="showcase-container has-text-centered">
       <div class="text-image-container title is-3">
@@ -199,102 +232,18 @@
       </div>
 
       <div id="showcase-attention" class="single-attn-showcase">
-        <div class="attn-prompt-bar">
-          <span>Select an object category below to watch its token track across views:</span>
-          <span class="attn-stage-steps">
-            <span><i class="attn-step-dot" style="background:#ffca3a;"></i>1. Query</span>
-            <span>→</span>
-            <span><i class="attn-step-dot" style="background:#ff7030;"></i>2. Attention Heatmap</span>
-            <span>→</span>
-            <span><i class="attn-step-dot" style="background:#38bdf8;"></i>3. 3D Box</span>
-          </span>
-        </div>
-
-        <div class="single-video-card">
+        <div class="single-video-card" style="aspect-ratio: 16 / 9;">
           <div class="video-corner-badge">
-            <span class="badge-main">Query · Red Chair</span>
+            <span class="badge-main">Front Chair</span>
           </div>
           <div class="video-speed-badge">1×</div>
           <video class="attn-single-video" muted playsinline preload="metadata"></video>
         </div>
 
-        <div class="attn-object-dock" role="tablist" aria-label="Select Object Category to Query">
-          <button class="attn-obj-btn is-active" type="button"
-                  data-src="static/videos/attention/interactive_01_chair.mp4?v=4"
-                  data-badge="Query · Red Chair"
-                  data-speed="1×">
-            <img class="attn-obj-thumb" src="static/images/thumbs/attn_01_chair.webp?v=4" alt="Chair">
-            <span class="attn-obj-meta">
-              <span class="attn-obj-cat">Chair</span>
-              <span class="attn-obj-sub">Red Chair</span>
-            </span>
-          </button>
+        <div class="attn-object-dock" role="tablist" aria-label="Select Object Instance"></div>
 
-          <button class="attn-obj-btn" type="button"
-                  data-src="static/videos/attention/interactive_02_desk.mp4?v=4"
-                  data-badge="Query · Wooden Desk"
-                  data-speed="1×">
-            <img class="attn-obj-thumb" src="static/images/thumbs/attn_02_desk.webp?v=4" alt="Desk">
-            <span class="attn-obj-meta">
-              <span class="attn-obj-cat">Desk</span>
-              <span class="attn-obj-sub">Wooden Desk</span>
-            </span>
-          </button>
-
-          <button class="attn-obj-btn" type="button"
-                  data-src="static/videos/attention/interactive_03_whiteboard.mp4?v=4"
-                  data-badge="Query · Whiteboard"
-                  data-speed="1×">
-            <img class="attn-obj-thumb" src="static/images/thumbs/attn_03_whiteboard.webp?v=4" alt="Whiteboard">
-            <span class="attn-obj-meta">
-              <span class="attn-obj-cat">Whiteboard</span>
-              <span class="attn-obj-sub">Wall Board</span>
-            </span>
-          </button>
-
-          <button class="attn-obj-btn" type="button"
-                  data-src="static/videos/attention/interactive_04_jacket.mp4?v=4"
-                  data-badge="Query · Hanging Jacket"
-                  data-speed="1×">
-            <img class="attn-obj-thumb" src="static/images/thumbs/attn_04_jacket.webp?v=4" alt="Jacket">
-            <span class="attn-obj-meta">
-              <span class="attn-obj-cat">Jacket</span>
-              <span class="attn-obj-sub">Hanging Coat</span>
-            </span>
-          </button>
-
-          <button class="attn-obj-btn" type="button"
-                  data-src="static/videos/attention/interactive_05_crate.mp4?v=4"
-                  data-badge="Query · Storage Crate"
-                  data-speed="1×">
-            <img class="attn-obj-thumb" src="static/images/thumbs/attn_05_crate.webp?v=4" alt="Storage Crate">
-            <span class="attn-obj-meta">
-              <span class="attn-obj-cat">Storage Crate</span>
-              <span class="attn-obj-sub">Under-Desk Box</span>
-            </span>
-          </button>
-
-          <button class="attn-obj-btn" type="button"
-                  data-src="static/videos/attention/interactive_06_paper.mp4?v=4"
-                  data-badge="Query · Paper on Desk"
-                  data-speed="1×">
-            <img class="attn-obj-thumb" src="static/images/thumbs/attn_06_paper.webp?v=4" alt="Paper">
-            <span class="attn-obj-meta">
-              <span class="attn-obj-cat">Paper</span>
-              <span class="attn-obj-sub">Sheet on Desk</span>
-            </span>
-          </button>
-
-          <button class="attn-obj-btn" type="button"
-                  data-src="static/videos/attention/interactive_07_door.mp4?v=4"
-                  data-badge="Query · Blue Door"
-                  data-speed="1×">
-            <img class="attn-obj-thumb" src="static/images/thumbs/attn_07_door.webp?v=4" alt="Door">
-            <span class="attn-obj-meta">
-              <span class="attn-obj-cat">Door</span>
-              <span class="attn-obj-sub">Blue Office Door</span>
-            </span>
-          </button>
+        <div class="thumb-dock-wrap">
+          <div class="thumb-dock attn-scene-dock" role="tablist" aria-label="Cross-View Attention Scenes"></div>
         </div>
       </div>
     </div>
@@ -329,50 +278,50 @@
         <div class="thumb-dock-wrap">
           <div class="thumb-dock" role="tablist" aria-label="Real-World Navigation Scenes">
             <button class="thumb-item is-active" type="button"
-                    data-left="static/videos/nav/01_kitchen_left.mp4?v=4"
-                    data-right="static/videos/nav/01_kitchen_right.mp4?v=4"
+                    data-left="static/videos/nav/01_kitchen_left.mp4?v=5"
+                    data-right="static/videos/nav/01_kitchen_right.mp4?v=5"
                     data-speed="6×">
-              <img src="static/images/thumbs/nav_01_kitchen.webp?v=4" alt="Navigation 1">
+              <img src="static/images/thumbs/nav_01_kitchen.webp?v=5" alt="Navigation 1">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
             <button class="thumb-item" type="button"
-                    data-left="static/videos/nav/02_jugs_left.mp4?v=4"
-                    data-right="static/videos/nav/02_jugs_right.mp4?v=4"
+                    data-left="static/videos/nav/02_jugs_left.mp4?v=5"
+                    data-right="static/videos/nav/02_jugs_right.mp4?v=5"
                     data-speed="6×">
-              <img src="static/images/thumbs/nav_02_jugs.webp?v=4" alt="Navigation 2">
+              <img src="static/images/thumbs/nav_02_jugs.webp?v=5" alt="Navigation 2">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
             <button class="thumb-item" type="button"
-                    data-left="static/videos/nav/03_kettle_left.mp4?v=4"
-                    data-right="static/videos/nav/03_kettle_right.mp4?v=4"
+                    data-left="static/videos/nav/03_kettle_left.mp4?v=5"
+                    data-right="static/videos/nav/03_kettle_right.mp4?v=5"
                     data-speed="5×">
-              <img src="static/images/thumbs/nav_03_kettle.webp?v=4" alt="Navigation 3">
+              <img src="static/images/thumbs/nav_03_kettle.webp?v=5" alt="Navigation 3">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
             <button class="thumb-item" type="button"
-                    data-left="static/videos/nav/04_inventory_left.mp4?v=4"
-                    data-right="static/videos/nav/04_inventory_right.mp4?v=4"
-                    data-speed="5×">
-              <img src="static/images/thumbs/nav_04_inventory.webp?v=4" alt="Navigation 4">
+                    data-left="static/videos/nav/04_inventory_left.mp4?v=5"
+                    data-right="static/videos/nav/04_inventory_right.mp4?v=5"
+                    data-speed="5.5×">
+              <img src="static/images/thumbs/nav_04_inventory.webp?v=5" alt="Navigation 4">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
             <button class="thumb-item" type="button"
-                    data-left="static/videos/nav/05_corridor_left.mp4?v=4"
-                    data-right="static/videos/nav/05_corridor_right.mp4?v=4"
-                    data-speed="12×">
-              <img src="static/images/thumbs/nav_05_corridor.webp?v=4" alt="Navigation 5">
+                    data-left="static/videos/nav/05_corridor_left.mp4?v=5"
+                    data-right="static/videos/nav/05_corridor_right.mp4?v=5"
+                    data-speed="18×">
+              <img src="static/images/thumbs/nav_05_corridor.webp?v=5" alt="Navigation 5">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
             <button class="thumb-item" type="button"
-                    data-left="static/videos/nav/06_patrol_left.mp4?v=4"
-                    data-right="static/videos/nav/06_patrol_right.mp4?v=4"
+                    data-left="static/videos/nav/06_patrol_left.mp4?v=5"
+                    data-right="static/videos/nav/06_patrol_right.mp4?v=5"
                     data-speed="20×">
-              <img src="static/images/thumbs/nav_06_patrol.webp?v=4" alt="Navigation 6">
+              <img src="static/images/thumbs/nav_06_patrol.webp?v=5" alt="Navigation 6">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
           </div>
@@ -393,7 +342,7 @@
         <div class="manip-meta-bar">
           <div class="manip-active-shift">
             <span class="manip-shift-title">Camera Shift</span>
-            <span class="manip-env-pill">Simulation · LIBERO-Plus</span>
+            <span class="manip-env-pill">Simulation</span>
           </div>
           <div class="manip-legend" aria-label="Annotation Legend">
             <span class="legend-item"><i class="legend-ring is-target"></i>Target</span>
@@ -422,80 +371,74 @@
         <div class="thumb-dock-wrap">
           <div class="thumb-dock" role="tablist" aria-label="Camera and Layout Shift Manipulation Scenes">
             <button class="thumb-item is-active" type="button"
-                    data-left="static/videos/libero/01_camera_shift_left.mp4?v=4"
-                    data-right="static/videos/libero/01_camera_shift_right.mp4?v=4"
+                    data-left="static/videos/libero/01_camera_shift_left.mp4?v=5"
+                    data-right="static/videos/libero/01_camera_shift_right.mp4?v=5"
                     data-left-main="Baseline"
                     data-right-main="+ UNO"
                     data-shift-title="Camera Shift"
-                    data-shift-env="Simulation · LIBERO-Plus"
+                    data-shift-env="Simulation"
                     data-speed="1×">
-              <img src="static/images/thumbs/libero_01_camera_shift.webp?v=4" alt="Camera Shift (Sim)">
-              <span class="thumb-chip-tag">Camera Shift · Sim</span>
+              <img src="static/images/thumbs/libero_01_camera_shift.webp?v=5" alt="Camera Shift (Simulation)">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
             <button class="thumb-item" type="button"
-                    data-left="static/videos/libero/02_layout_move_left.mp4?v=4"
-                    data-right="static/videos/libero/02_layout_move_right.mp4?v=4"
-                    data-left-main="Baseline"
-                    data-right-main="+ UNO"
-                    data-shift-title="Layout Shift (Moved Target)"
-                    data-shift-env="Simulation · LIBERO-Plus"
-                    data-speed="1×">
-              <img src="static/images/thumbs/libero_02_layout_move.webp?v=4" alt="Layout Shift Moved (Sim)">
-              <span class="thumb-chip-tag">Layout Shift · Sim</span>
-              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
-            </button>
-
-            <button class="thumb-item" type="button"
-                    data-left="static/videos/libero/03_franka_camera_left.mp4?v=4"
-                    data-right="static/videos/libero/03_franka_camera_right.mp4?v=4"
-                    data-left-main="Baseline"
-                    data-right-main="+ UNO"
-                    data-shift-title="Camera Shift"
-                    data-shift-env="Real-World · Franka Arm"
-                    data-speed="1.25×">
-              <img src="static/images/thumbs/libero_03_franka_camera.webp?v=4" alt="Camera Shift (Real Franka)">
-              <span class="thumb-chip-tag">Camera Shift · Real</span>
-              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
-            </button>
-
-            <button class="thumb-item" type="button"
-                    data-left="static/videos/libero/04_franka_layout_left.mp4?v=4"
-                    data-right="static/videos/libero/04_franka_layout_right.mp4?v=4"
+                    data-left="static/videos/libero/02_layout_move_left.mp4?v=5"
+                    data-right="static/videos/libero/02_layout_move_right.mp4?v=5"
                     data-left-main="Baseline"
                     data-right-main="+ UNO"
                     data-shift-title="Layout Shift"
-                    data-shift-env="Real-World · Franka Arm"
-                    data-speed="1.5×">
-              <img src="static/images/thumbs/libero_04_franka_layout.webp?v=4" alt="Layout Shift (Real Franka)">
-              <span class="thumb-chip-tag">Layout Shift · Real</span>
+                    data-shift-env="Simulation"
+                    data-speed="1×">
+              <img src="static/images/thumbs/libero_02_layout_move.webp?v=5" alt="Layout Shift (Simulation)">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
             <button class="thumb-item" type="button"
-                    data-left="static/videos/libero/05_layout_add_left.mp4?v=4"
-                    data-right="static/videos/libero/05_layout_add_right.mp4?v=4"
+                    data-left="static/videos/libero/03_franka_camera_left.mp4?v=5"
+                    data-right="static/videos/libero/03_franka_camera_right.mp4?v=5"
                     data-left-main="Baseline"
                     data-right-main="+ UNO"
-                    data-shift-title="Layout Shift (Added Distractor)"
-                    data-shift-env="Simulation · LIBERO-Plus"
-                    data-speed="1×">
-              <img src="static/images/thumbs/libero_05_layout_add.webp?v=4" alt="Layout Shift Added (Sim)">
-              <span class="thumb-chip-tag">Layout (Added) · Sim</span>
+                    data-shift-title="Camera Shift"
+                    data-shift-env="Real Robot"
+                    data-speed="1.5×">
+              <img src="static/images/thumbs/libero_03_franka_camera.webp?v=5" alt="Camera Shift (Real Robot)">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
             <button class="thumb-item" type="button"
-                    data-left="static/videos/libero/06_token_swap_left.mp4?v=4"
-                    data-right="static/videos/libero/06_token_swap_right.mp4?v=4"
-                    data-left-main="Original Token"
-                    data-right-main="Target Token Replaced"
-                    data-shift-title="Object-Token Intervention"
-                    data-shift-env="Simulation · LIBERO-Plus"
+                    data-left="static/videos/libero/04_franka_layout_left.mp4?v=5"
+                    data-right="static/videos/libero/04_franka_layout_right.mp4?v=5"
+                    data-left-main="Baseline"
+                    data-right-main="+ UNO"
+                    data-shift-title="Layout Shift"
+                    data-shift-env="Real Robot"
+                    data-speed="1.5×">
+              <img src="static/images/thumbs/libero_04_franka_layout.webp?v=5" alt="Layout Shift (Real Robot)">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/libero/05_layout_add_left.mp4?v=5"
+                    data-right="static/videos/libero/05_layout_add_right.mp4?v=5"
+                    data-left-main="Baseline"
+                    data-right-main="+ UNO"
+                    data-shift-title="Layout Shift"
+                    data-shift-env="Simulation"
                     data-speed="1×">
-              <img src="static/images/thumbs/libero_06_token_swap.webp?v=4" alt="Object-Token Intervention">
-              <span class="thumb-chip-tag">Token Edit · Sim</span>
+              <img src="static/images/thumbs/libero_05_layout_add.webp?v=5" alt="Layout Shift (Simulation)">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-left="static/videos/libero/06_token_swap_left.mp4?v=5"
+                    data-right="static/videos/libero/06_token_swap_right.mp4?v=5"
+                    data-left-main="Original Token"
+                    data-right-main="Replaced Token"
+                    data-shift-title="Token Intervention"
+                    data-shift-env="Simulation"
+                    data-speed="1×">
+              <img src="static/images/thumbs/libero_06_token_swap.webp?v=5" alt="Token Intervention">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
           </div>
@@ -666,6 +609,6 @@
 
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <script defer src="static/js/index.js?v=4"></script>
+  <script defer src="static/js/index.js?v=5"></script>
 </body>
 </html>
