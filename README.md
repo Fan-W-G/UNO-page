@@ -10,16 +10,17 @@ Official project page repository for **Unified Object Tokens for Versatile 3D Sc
 
 ## Authors
 
-**Wengang Fan\*, Yihan Cao\*, Renjiao Yi, Chenyang Zhu†**  
+**Wengang Fan\*, Yihan Cao\*, Renjiao Yi, Kai Xu, Chenyang Zhu†**  
 College of Computer Science and Technology, National University of Defense Technology (iGrape Lab)  
 *\*Equal Contribution, †Corresponding Author*
 
 ## Citation
 
 ```bibtex
-@article{fan2026uno,
-  title   = {Unified Object Tokens for Versatile 3D Scene Understanding},
-  author  = {Fan, Wengang and Cao, Yihan and Yi, Renjiao and Zhu, Chenyang},
-  year    = {2026}
+@misc{fan2026uno,
+  title  = {Unified Object Tokens for Versatile 3D Scene Understanding},
+  author = {Fan, Wengang and Cao, Yihan and Yi, Renjiao and Xu, Kai and Zhu, Chenyang},
+  year   = {2026},
+  url    = {https://github.com/Fan-W-G/UNO}
 }
 ```

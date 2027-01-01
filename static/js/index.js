@@ -1,8 +1,8 @@
 /* ==========================================================================
    UNO Project Page Interactive Controller
-   - Synchronized Dual-Card Video Showcases + Cover-Thumbnail Docks
-   - Live active-thumbnail progress indicator & viewport-aware autoplay
-   - Click-to-zoom lightbox for Method Overview figure & Copy BibTeX
+   - Synchronized Dual-Card Video Showcases + Speed Multiplier Badges
+   - Single-View Interactive Per-Category Object Token Attention Showcase
+   - Dynamic Manipulation Shift Title/Environment Tag & KaTeX Auto-Render
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -19,16 +19,16 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 2600);
   }
 
-  // Initialize every .dual-showcase section
+  // 1. Initialize every .dual-showcase section
   var showcases = document.querySelectorAll('.dual-showcase');
   showcases.forEach(function (showcase) {
     var leftVideo = showcase.querySelector('.video-left');
     var rightVideo = showcase.querySelector('.video-right');
     var leftBadgeMain = showcase.querySelector('.badge-left-main');
-    var leftBadgeSub = showcase.querySelector('.badge-left-sub');
     var rightBadgeMain = showcase.querySelector('.badge-right-main');
-    var rightBadgeSub = showcase.querySelector('.badge-right-sub');
-    var captionEl = showcase.querySelector('.showcase-active-caption');
+    var speedBadges = Array.prototype.slice.call(showcase.querySelectorAll('.video-speed-badge'));
+    var shiftTitleEl = showcase.querySelector('.manip-shift-title');
+    var shiftEnvEl = showcase.querySelector('.manip-env-pill');
     var thumbs = Array.prototype.slice.call(showcase.querySelectorAll('.thumb-item'));
     var cards = Array.prototype.slice.call(showcase.querySelectorAll('.dual-video-card'));
 
@@ -69,21 +69,25 @@ document.addEventListener('DOMContentLoaded', function () {
       var leftSrc = btn.getAttribute('data-left');
       var rightSrc = btn.getAttribute('data-right');
       var posterSrc = btn.querySelector('img') ? btn.querySelector('img').getAttribute('src') : '';
+      var speedStr = btn.getAttribute('data-speed') || '1×';
 
       if (leftBadgeMain && btn.hasAttribute('data-left-main')) {
         leftBadgeMain.textContent = btn.getAttribute('data-left-main');
       }
-      if (leftBadgeSub) {
-        leftBadgeSub.textContent = btn.getAttribute('data-left-sub') || '';
-      }
       if (rightBadgeMain && btn.hasAttribute('data-right-main')) {
         rightBadgeMain.textContent = btn.getAttribute('data-right-main');
       }
-      if (rightBadgeSub) {
-        rightBadgeSub.textContent = btn.getAttribute('data-right-sub') || '';
+      speedBadges.forEach(function (sb) {
+        sb.textContent = speedStr;
+      });
+
+      if (shiftTitleEl && btn.hasAttribute('data-shift-title')) {
+        shiftTitleEl.textContent = btn.getAttribute('data-shift-title');
       }
-      if (captionEl) {
-        captionEl.textContent = btn.getAttribute('data-caption') || '';
+      if (shiftEnvEl && btn.hasAttribute('data-shift-env')) {
+        var envText = btn.getAttribute('data-shift-env');
+        shiftEnvEl.textContent = envText;
+        shiftEnvEl.classList.toggle('is-real', envText.toLowerCase().indexOf('real') !== -1);
       }
 
       loadToken += 1;
@@ -117,7 +121,6 @@ document.addEventListener('DOMContentLoaded', function () {
       showcase.setAttribute('data-index', String(index));
     }
 
-    // Keep left & right synchronized and animate active thumbnail bottom bar
     leftVideo.addEventListener('timeupdate', function () {
       var dur = leftVideo.duration;
       if (dur && isFinite(dur) && dur > 0) {
@@ -134,14 +137,12 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
 
-    // Loop both synchronously
     leftVideo.addEventListener('ended', function () {
       leftVideo.currentTime = 0;
       rightVideo.currentTime = 0;
       playBothIfAllowed();
     });
 
-    // Click thumbnail to switch example
     thumbs.forEach(function (btn, idx) {
       btn.addEventListener('click', function () {
         if (idx === activeIndex && userPaused) {
@@ -154,7 +155,6 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
 
-    // Click either video card to toggle pause/play synchronously
     cards.forEach(function (card) {
       card.addEventListener('click', function () {
         userPaused = !userPaused;
@@ -168,7 +168,6 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
 
-    // Viewport-aware autoplay/pause
     if ('IntersectionObserver' in window) {
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -179,11 +178,111 @@ document.addEventListener('DOMContentLoaded', function () {
       observer.observe(showcase);
     }
 
-    // Load initial example (index 0)
     selectThumb(0);
   });
 
-  // Pending link hints
+  // 2. Initialize Single-View Interactive Object Attention Showcase
+  var singleShowcases = document.querySelectorAll('.single-attn-showcase');
+  singleShowcases.forEach(function (showcase) {
+    var video = showcase.querySelector('.attn-single-video');
+    var card = showcase.querySelector('.single-video-card');
+    var cornerBadge = showcase.querySelector('.badge-main');
+    var speedBadge = showcase.querySelector('.video-speed-badge');
+    var buttons = Array.prototype.slice.call(showcase.querySelectorAll('.attn-obj-btn'));
+
+    if (!video || buttons.length === 0) return;
+
+    var activeIdx = 0;
+    var inViewport = true;
+    var userPaused = false;
+
+    function playIfAllowed() {
+      if (!inViewport || userPaused) {
+        video.pause();
+        return;
+      }
+      var p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+
+    function selectObject(idx) {
+      if (idx < 0 || idx >= buttons.length) return;
+      activeIdx = idx;
+      userPaused = false;
+      showcase.classList.remove('is-user-paused');
+
+      buttons.forEach(function (btn, i) {
+        btn.classList.toggle('is-active', i === idx);
+      });
+
+      var btn = buttons[idx];
+      var src = btn.getAttribute('data-src');
+      var label = btn.getAttribute('data-badge') || 'Interactive Object Query';
+      var spd = btn.getAttribute('data-speed') || '1×';
+
+      if (cornerBadge) cornerBadge.textContent = label;
+      if (speedBadge) speedBadge.textContent = spd;
+
+      video.pause();
+      video.src = src;
+      video.load();
+      video.addEventListener('canplay', function () {
+        video.currentTime = 0;
+        playIfAllowed();
+      }, { once: true });
+    }
+
+    video.addEventListener('ended', function () {
+      video.currentTime = 0;
+      playIfAllowed();
+    });
+
+    buttons.forEach(function (btn, idx) {
+      btn.addEventListener('click', function () {
+        if (idx === activeIdx && userPaused) {
+          userPaused = false;
+          showcase.classList.remove('is-user-paused');
+          playIfAllowed();
+          return;
+        }
+        selectObject(idx);
+      });
+    });
+
+    if (card) {
+      card.addEventListener('click', function () {
+        userPaused = !userPaused;
+        showcase.classList.toggle('is-user-paused', userPaused);
+        if (userPaused) video.pause();
+        else playIfAllowed();
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          inViewport = entry.isIntersecting;
+          playIfAllowed();
+        });
+      }, { threshold: 0.2 });
+      obs.observe(showcase);
+    }
+
+    selectObject(0);
+  });
+
+  // 3. Render LaTeX Math in Method Overview Caption via KaTeX if loaded
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+
+  // 4. Pending link hints
   var pendingLinks = document.querySelectorAll('[data-pending-asset]');
   pendingLinks.forEach(function (btn) {
     btn.addEventListener('click', function (e) {
@@ -192,7 +291,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Copy BibTeX button
+  // 5. Copy BibTeX button
   var copyBtn = document.getElementById('copy-bibtex-btn');
   var bibtexCode = document.getElementById('bibtex-code');
   if (copyBtn && bibtexCode) {
@@ -206,7 +305,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Click-to-zoom lightbox for Method Overview figure
+  // 6. Click-to-zoom lightbox for Teaser & Method Overview figures
   var lightbox = document.getElementById('uno-lightbox');
   var lightboxImg = document.getElementById('uno-lightbox-img');
   var lightboxClose = document.getElementById('uno-lightbox-close');

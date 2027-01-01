@@ -7,15 +7,19 @@
 /figure-check.zip
 /UNO-main/
 /UNO-main.zip
+/feature/
+/fig2.tex
+/_NMI_2026_UNO.pdf
+/manipulation/
+/manipulation.zip
 /Abstract draft.md
 /introduction.tex
 /igrape_Logo
 .DS_Store
 *.tmp.mp4
 
-# Unpublished manuscript figures not shown on the public project page
+# Unpublished manuscript figures not shown on the public project page (figure1 Teaser and figure2 Method Overview ARE published)
 /static/images/readme-hero.png
-/static/images/figures/figure1.*
 /static/images/figures/figure3.*
 /static/images/figures/figure4.*
 /static/images/figures/figure5.*

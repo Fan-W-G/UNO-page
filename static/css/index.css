@@ -1,7 +1,8 @@
 /* ==========================================================================
    UNO Project Page Stylesheet
    - Dual-card synchronized video showcase + cover-thumbnail dock
-   - Clean academic typography (CogNav / Nerfies heritage)
+   - Single-view interactive per-category object token attention player
+   - Clean academic typography (CogNav / Nerfies / NMI heritage)
    ========================================================================== */
 
 body {
@@ -95,22 +96,42 @@ body {
   opacity: 0.82;
 }
 
+/* Section Heading with UNO Icon */
+.text-image-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin-bottom: 1.15rem !important;
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  color: #363636;
+}
+
+.text-image-container img {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.text-image-container p,
+.text-image-container span {
+  margin: 0;
+}
+
+.bibtex-header .text-image-container {
+  margin-bottom: 0 !important;
+}
+
 /* ==========================================================================
-   Dual-Card Video Showcase + Floating Cover-Thumbnail Dock
+   Dual-Card Video Showcase + Speed Badges + Cover-Thumbnail Dock
    ========================================================================== */
 .showcase-section {
-  padding: 1.6rem 1.25rem 1.8rem;
+  padding: 1.55rem 1.25rem 1.75rem;
 }
 
 .showcase-container {
   max-width: 1180px;
   margin: 0 auto;
-}
-
-.showcase-heading {
-  font-family: 'Google Sans', 'Noto Sans', sans-serif;
-  color: #363636;
-  margin-bottom: 1.1rem !important;
 }
 
 .dual-video-grid {
@@ -153,7 +174,7 @@ body {
   top: 12px;
   left: 12px;
   z-index: 4;
-  background: rgba(22, 24, 29, 0.65);
+  background: rgba(22, 24, 29, 0.68);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #ffffff;
@@ -165,7 +186,30 @@ body {
 }
 
 .dual-video-card.is-light-card .video-corner-badge {
-  background: rgba(74, 79, 88, 0.72);
+  background: rgba(60, 65, 74, 0.78);
+}
+
+.video-speed-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  background: rgba(22, 24, 29, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f8fafc;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  line-height: 1.25;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dual-video-card.is-light-card .video-speed-badge {
+  background: rgba(60, 65, 74, 0.78);
 }
 
 .badge-main {
@@ -176,17 +220,228 @@ body {
 }
 
 /* Subtle pause indicator when user clicks to pause */
-.dual-showcase.is-user-paused .dual-video-card::after {
+.dual-showcase.is-user-paused .dual-video-card::after,
+.single-attn-showcase.is-user-paused .single-video-card::after {
   content: '❚❚';
   position: absolute;
   right: 14px;
   bottom: 12px;
-  background: rgba(22, 24, 29, 0.65);
+  background: rgba(22, 24, 29, 0.68);
   color: #ffffff;
   font-size: 11px;
   padding: 4px 8px;
   border-radius: 6px;
   pointer-events: none;
+  z-index: 5;
+}
+
+/* ==========================================================================
+   Single-View Interactive Object Attention Showcase
+   ========================================================================== */
+.single-attn-showcase {
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.single-video-card {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #101318;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.09);
+  cursor: pointer;
+}
+
+.single-video-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.attn-prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+  font-size: 0.92rem;
+  color: #555e68;
+}
+
+.attn-stage-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f5f7fa;
+  border: 1px solid #e5e9ef;
+  border-radius: 999px;
+  padding: 4px 13px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #3d4650;
+}
+
+.attn-step-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.attn-object-dock {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.attn-obj-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #ffffff;
+  border: 1.5px solid #e3e8ef;
+  border-radius: 12px;
+  padding: 5px 12px 5px 6px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  color: #363c44;
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+}
+
+.attn-obj-btn:hover {
+  border-color: #b7c3d0;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.attn-obj-btn.is-active {
+  background: #1f242d;
+  border-color: #1f242d;
+  color: #ffffff;
+  box-shadow: 0 5px 16px rgba(25, 30, 38, 0.22);
+}
+
+.attn-obj-thumb {
+  width: 48px;
+  height: 32px;
+  border-radius: 7px;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.attn-obj-btn.is-active .attn-obj-thumb {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.attn-obj-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.18;
+  text-align: left;
+}
+
+.attn-obj-cat {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.attn-obj-sub {
+  font-size: 11px;
+  color: #77818d;
+}
+
+.attn-obj-btn.is-active .attn-obj-sub {
+  color: #cbd5e1;
+}
+
+/* ==========================================================================
+   Manipulation Shift Sub-Header & Fig. 6b/6c Legend Bar
+   ========================================================================== */
+.manip-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  background: #f8fafc;
+  border: 1px solid #e6ebf1;
+  border-radius: 12px;
+  padding: 9px 16px;
+  margin-bottom: 13px;
+}
+
+.manip-active-shift {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #272d35;
+}
+
+.manip-env-pill {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.manip-env-pill.is-real {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.manip-legend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12.5px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-ring {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.legend-ring.is-target {
+  border: 2.5px solid #899e35;
+  background: rgba(137, 158, 53, 0.12);
+}
+
+.legend-ring.is-wrong {
+  border: 2.5px solid #2b465b;
+  background: rgba(43, 70, 91, 0.1);
+}
+
+.legend-ring.is-orig {
+  border: 2px dashed #64748b;
 }
 
 /* Floating white rounded cover-thumbnail dock */
@@ -211,8 +466,8 @@ body {
 
 .thumb-item {
   position: relative;
-  width: 106px;
-  height: 60px;
+  width: 108px;
+  height: 61px;
   border-radius: 9px;
   overflow: hidden;
   border: 2px solid transparent;
@@ -220,7 +475,7 @@ body {
   cursor: pointer;
   background: #181b20;
   flex-shrink: 0;
-  opacity: 0.74;
+  opacity: 0.76;
   transition: width 0.22s cubic-bezier(0.25, 0.8, 0.25, 1),
               height 0.22s cubic-bezier(0.25, 0.8, 0.25, 1),
               opacity 0.18s ease,
@@ -234,8 +489,8 @@ body {
 }
 
 .thumb-item.is-active {
-  width: 136px;
-  height: 76px;
+  width: 138px;
+  height: 78px;
   border-radius: 11px;
   opacity: 1;
   border: 3px solid #ffffff;
@@ -247,6 +502,25 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.thumb-chip-tag {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(15, 18, 24, 0.68);
+  backdrop-filter: blur(4px);
+  padding: 2px 5px;
+  border-radius: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  text-align: center;
 }
 
 /* Bottom white indicator / progress bar on active thumbnail */
@@ -279,26 +553,8 @@ body {
 }
 
 /* ==========================================================================
-   Contributions, Abstract, Method Overview & BibTeX
+   Abstract, Teaser, Contributions, Method Overview & BibTeX
    ========================================================================== */
-.text-image-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 1.25rem !important;
-}
-
-.text-image-container img {
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-}
-
-.text-image-container p {
-  margin: 0;
-}
-
 .contributions-list {
   text-align: justify;
   list-style-position: outside;
@@ -308,13 +564,13 @@ body {
 }
 
 .contributions-list li {
-  margin-bottom: 0.65rem;
-  line-height: 1.55;
+  margin-bottom: 0.7rem;
+  line-height: 1.58;
 }
 
 .paper-figure-wrapper {
-  max-width: 900px;
-  margin: 1rem auto 0.75rem;
+  max-width: 920px;
+  margin: 0.75rem auto 0.75rem;
 }
 
 .paper-figure-wrapper img,
@@ -337,9 +593,9 @@ body {
 
 .figure-caption {
   margin-top: 0.85rem;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   color: #4a4a4a;
-  line-height: 1.55;
+  line-height: 1.62;
 }
 
 /* Lightbox modal */
@@ -395,11 +651,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.75rem;
-}
-
-.bibtex-header .title {
-  margin-bottom: 0 !important;
+  margin-bottom: 0.85rem;
 }
 
 #BibTeX pre {
@@ -449,13 +701,18 @@ body {
     gap: 12px;
   }
 
+  .manip-meta-bar {
+    justify-content: center;
+    text-align: center;
+  }
+
   .thumb-item {
-    width: 84px;
-    height: 48px;
+    width: 86px;
+    height: 49px;
   }
 
   .thumb-item.is-active {
-    width: 108px;
-    height: 61px;
+    width: 112px;
+    height: 63px;
   }
 }
