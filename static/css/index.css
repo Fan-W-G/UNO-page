@@ -225,7 +225,8 @@ body {
 
 /* Subtle pause indicator when user clicks to pause */
 .dual-showcase.is-user-paused .dual-video-card::after,
-.single-attn-showcase.is-user-paused .single-video-card::after {
+.single-attn-showcase.is-user-paused .single-video-card::after,
+.single-demo-showcase.is-user-paused .qual-video-card::after {
   content: '❚❚';
   position: absolute;
   right: 14px;
@@ -414,6 +415,146 @@ body {
   font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* ==========================================================================
+   Navigation & Embodied QA Task Bar + Standalone Qualitative Franka Section
+   ========================================================================== */
+.nav-task-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  background: #f8fafc;
+  border: 1px solid #e6ebf1;
+  border-radius: 12px;
+  padding: 9px 16px;
+  margin-bottom: 13px;
+}
+
+.nav-task-main {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  text-align: left;
+}
+
+.nav-task-pill {
+  display: inline-block;
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.nav-task-pill.is-eqa {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.nav-task-pill.is-patrol {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.nav-task-prompt {
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.nav-task-answer {
+  display: inline-block;
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 3px 11px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #dbe3ec;
+  color: #0f766e;
+}
+
+.nav-thumb-tag {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 4px;
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 2px 5px;
+  border-radius: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  text-align: center;
+}
+
+.single-demo-showcase {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.qual-demo-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  background: #f8fafc;
+  border: 1px solid #e6ebf1;
+  border-radius: 999px;
+  padding: 6px 16px 6px 8px;
+  margin-bottom: 13px;
+}
+
+.qual-demo-pill {
+  display: inline-block;
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.qual-demo-title {
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.qual-video-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #0f1115;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.qual-video-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* ==========================================================================
@@ -757,7 +898,13 @@ body {
     width: 100%;
   }
 
-  .manip-meta-bar {
+  .manip-meta-bar,
+  .nav-task-bar {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .nav-task-main {
     justify-content: center;
     text-align: center;
   }

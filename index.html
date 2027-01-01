@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=7">
+  <link rel="stylesheet" href="static/css/index.css?v=8">
 </head>
 <body>
 
@@ -257,6 +257,14 @@
       </div>
 
       <div id="showcase-nav" class="dual-showcase">
+        <div class="nav-task-bar">
+          <div class="nav-task-main">
+            <span class="nav-task-pill is-nav">ObjectNav · Unitree Go2</span>
+            <span class="nav-task-prompt">Target: Find the refrigerator</span>
+          </div>
+          <span class="nav-task-answer">Cross-Room Goal</span>
+        </div>
+
         <div class="dual-video-grid">
           <div class="dual-video-card">
             <div class="video-corner-badge">
@@ -275,52 +283,83 @@
         </div>
 
         <div class="thumb-dock-wrap">
-          <div class="thumb-dock" role="tablist" aria-label="Real-World Navigation Scenes">
+          <div class="thumb-dock" role="tablist" aria-label="Real-World Navigation and EQA Scenes">
             <button class="thumb-item is-active" type="button"
                     data-left="static/videos/nav/01_kitchen_left.mp4?v=5"
                     data-right="static/videos/nav/01_kitchen_right.mp4?v=5"
+                    data-task-type="nav"
+                    data-task-pill="ObjectNav · Unitree Go2"
+                    data-task-prompt="Target: Find the refrigerator"
+                    data-task-answer="Cross-Room Goal"
                     data-speed="6×">
-              <img src="static/images/thumbs/nav_01_kitchen.webp?v=5" alt="Navigation 1">
+              <img src="static/images/thumbs/nav_01_kitchen.webp?v=5" alt="Find the refrigerator">
+              <span class="nav-thumb-tag">Find Fridge</span>
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
             <button class="thumb-item" type="button"
                     data-left="static/videos/nav/02_jugs_left.mp4?v=5"
                     data-right="static/videos/nav/02_jugs_right.mp4?v=5"
+                    data-task-type="eqa"
+                    data-task-pill="Embodied QA · Unitree Go2"
+                    data-task-prompt="EQA: &ldquo;How many water jugs are there?&rdquo;"
+                    data-task-answer="UNO: 5 (Baseline: 7)"
                     data-speed="6×">
-              <img src="static/images/thumbs/nav_02_jugs.webp?v=5" alt="Navigation 2">
+              <img src="static/images/thumbs/nav_02_jugs.webp?v=5" alt="How many water jugs are there?">
+              <span class="nav-thumb-tag">EQA · Count Jugs</span>
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
             <button class="thumb-item" type="button"
                     data-left="static/videos/nav/03_kettle_left.mp4?v=5"
                     data-right="static/videos/nav/03_kettle_right.mp4?v=5"
+                    data-task-type="eqa"
+                    data-task-pill="Embodied QA · Unitree Go2"
+                    data-task-prompt="EQA: &ldquo;What color is the highest kettle?&rdquo;"
+                    data-task-answer="UNO: White (Baseline: Silver)"
                     data-speed="5×">
-              <img src="static/images/thumbs/nav_03_kettle.webp?v=5" alt="Navigation 3">
+              <img src="static/images/thumbs/nav_03_kettle.webp?v=5" alt="What color is the highest kettle?">
+              <span class="nav-thumb-tag">EQA · Kettle Color</span>
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
             <button class="thumb-item" type="button"
                     data-left="static/videos/nav/04_inventory_left.mp4?v=5"
                     data-right="static/videos/nav/04_inventory_right.mp4?v=5"
+                    data-task-type="eqa"
+                    data-task-pill="Embodied QA · Unitree Go2"
+                    data-task-prompt="EQA: &ldquo;Count office chairs across views without double-counting&rdquo;"
+                    data-task-answer="Multi-View Deduplication"
                     data-speed="5.5×">
-              <img src="static/images/thumbs/nav_04_inventory.webp?v=5" alt="Navigation 4">
+              <img src="static/images/thumbs/nav_04_inventory.webp?v=5" alt="Office chair and asset counting">
+              <span class="nav-thumb-tag">EQA · Chair Count</span>
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
             <button class="thumb-item" type="button"
                     data-left="static/videos/nav/05_corridor_left.mp4?v=5"
                     data-right="static/videos/nav/05_corridor_right.mp4?v=5"
+                    data-task-type="nav"
+                    data-task-pill="Multi-Goal ObjectNav · Unitree Go2"
+                    data-task-prompt="Targets: 1. Guitar → 2. Doll in Red Dress → 3. Black Backpack"
+                    data-task-stages="0.0:Now Finding (1/3): Guitar|3.25:Now Finding (2/3): Doll in Red Dress|6.65:Now Finding (3/3): Black Backpack"
+                    data-task-answer="Now Finding (1/3): Guitar"
                     data-speed="18×">
-              <img src="static/images/thumbs/nav_05_corridor.webp?v=5" alt="Navigation 5">
+              <img src="static/images/thumbs/nav_05_corridor.webp?v=5" alt="Find guitar, doll in red dress, and black backpack">
+              <span class="nav-thumb-tag">Guitar · Doll · Bag</span>
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
             <button class="thumb-item" type="button"
                     data-left="static/videos/nav/06_patrol_left.mp4?v=5"
                     data-right="static/videos/nav/06_patrol_right.mp4?v=5"
+                    data-task-type="patrol"
+                    data-task-pill="Office Patrol · Humanoid"
+                    data-task-prompt="Task: Patrol the office across rooms"
+                    data-task-answer="Multi-Room Object Map"
                     data-speed="20×">
-              <img src="static/images/thumbs/nav_06_patrol.webp?v=5" alt="Navigation 6">
+              <img src="static/images/thumbs/nav_06_patrol.webp?v=5" alt="Humanoid office patrol">
+              <span class="nav-thumb-tag">Office Patrol</span>
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
           </div>
@@ -329,8 +368,8 @@
     </div>
   </section>
 
-  <!-- 5. VIDEO SHOWCASE 4: MANIPULATION UNDER CAMERA & LAYOUT PERTURBATIONS (SIM + REAL-WORLD FRANKA) -->
-  <section class="showcase-section" style="padding-bottom: 2.2rem;">
+  <!-- 5. VIDEO SHOWCASE 4: SIMULATION MANIPULATION UNDER CAMERA & LAYOUT PERTURBATIONS (LIBERO-PLUS) -->
+  <section class="showcase-section">
     <div class="showcase-container has-text-centered">
       <div class="text-image-container title is-3">
         <img src="static/images/uno-icon.svg" alt="UNO Icon">
@@ -341,7 +380,7 @@
         <div class="manip-meta-bar">
           <div class="manip-active-shift">
             <span class="manip-shift-title">Camera Perturbations</span>
-            <span class="manip-env-pill">Simulation</span>
+            <span class="manip-env-pill">Simulation · LIBERO-Plus</span>
           </div>
           <div class="manip-legend" aria-label="Annotation Legend">
             <span class="legend-item"><i class="legend-ring is-target"></i>Target</span>
@@ -368,16 +407,16 @@
         </div>
 
         <div class="thumb-dock-wrap">
-          <div class="thumb-dock" role="tablist" aria-label="Camera and Layout Perturbations Manipulation Scenes">
+          <div class="thumb-dock" role="tablist" aria-label="LIBERO-Plus Camera and Layout Perturbations Scenes">
             <button class="thumb-item is-active" type="button"
                     data-left="static/videos/libero/01_camera_shift_left.mp4?v=5"
                     data-right="static/videos/libero/01_camera_shift_right.mp4?v=5"
                     data-left-main="Baseline"
                     data-right-main="+ UNO"
                     data-shift-title="Camera Perturbations"
-                    data-shift-env="Simulation"
+                    data-shift-env="Simulation · LIBERO-Plus"
                     data-speed="1×">
-              <img src="static/images/thumbs/libero_01_camera_shift.webp?v=5" alt="Camera Perturbations (Simulation)">
+              <img src="static/images/thumbs/libero_01_camera_shift.webp?v=5" alt="Camera Perturbations">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
@@ -386,34 +425,10 @@
                     data-right="static/videos/libero/02_layout_move_right.mp4?v=5"
                     data-left-main="Baseline"
                     data-right-main="+ UNO"
-                    data-shift-title="Layout Perturbations"
-                    data-shift-env="Simulation"
+                    data-shift-title="Layout Perturbations (Moved Target)"
+                    data-shift-env="Simulation · LIBERO-Plus"
                     data-speed="1×">
-              <img src="static/images/thumbs/libero_02_layout_move.webp?v=5" alt="Layout Perturbations (Simulation)">
-              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
-            </button>
-
-            <button class="thumb-item" type="button"
-                    data-left="static/videos/libero/03_franka_camera_left.mp4?v=5"
-                    data-right="static/videos/libero/03_franka_camera_right.mp4?v=5"
-                    data-left-main="Baseline"
-                    data-right-main="+ UNO"
-                    data-shift-title="Camera Perturbations"
-                    data-shift-env="Real Robot"
-                    data-speed="1.5×">
-              <img src="static/images/thumbs/libero_03_franka_camera.webp?v=5" alt="Camera Perturbations (Real Robot)">
-              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
-            </button>
-
-            <button class="thumb-item" type="button"
-                    data-left="static/videos/libero/04_franka_layout_left.mp4?v=5"
-                    data-right="static/videos/libero/04_franka_layout_right.mp4?v=5"
-                    data-left-main="Baseline"
-                    data-right-main="+ UNO"
-                    data-shift-title="Layout Perturbations"
-                    data-shift-env="Real Robot"
-                    data-speed="1.5×">
-              <img src="static/images/thumbs/libero_04_franka_layout.webp?v=5" alt="Layout Perturbations (Real Robot)">
+              <img src="static/images/thumbs/libero_02_layout_move.webp?v=5" alt="Layout Perturbations (Moved Target)">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
@@ -422,10 +437,10 @@
                     data-right="static/videos/libero/05_layout_add_right.mp4?v=5"
                     data-left-main="Baseline"
                     data-right-main="+ UNO"
-                    data-shift-title="Layout Perturbations"
-                    data-shift-env="Simulation"
+                    data-shift-title="Layout Perturbations (Added Distractor)"
+                    data-shift-env="Simulation · LIBERO-Plus"
                     data-speed="1×">
-              <img src="static/images/thumbs/libero_05_layout_add.webp?v=5" alt="Layout Perturbations (Simulation)">
+              <img src="static/images/thumbs/libero_05_layout_add.webp?v=5" alt="Layout Perturbations (Added Distractor)">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
 
@@ -435,9 +450,70 @@
                     data-left-main="Original Token"
                     data-right-main="Replaced Token"
                     data-shift-title="Token Intervention"
-                    data-shift-env="Simulation"
+                    data-shift-env="Simulation · LIBERO-Plus"
                     data-speed="1×">
               <img src="static/images/thumbs/libero_06_token_swap.webp?v=5" alt="Token Intervention">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5.5 VIDEO SHOWCASE 5: STANDALONE QUALITATIVE REAL-WORLD MANIPULATION (FRANKA ARM) -->
+  <section class="showcase-section" style="padding-bottom: 2.2rem;">
+    <div class="showcase-container has-text-centered">
+      <div class="text-image-container title is-3">
+        <img src="static/images/uno-icon.svg" alt="UNO Icon">
+        <span>Qualitative Real-World Manipulation</span>
+      </div>
+
+      <div id="showcase-franka" class="single-demo-showcase">
+        <div class="qual-demo-bar">
+          <span class="qual-demo-pill">Qualitative Demonstration · Franka Arm</span>
+          <span class="qual-demo-title">Adapting to Different Camera Setups</span>
+        </div>
+
+        <div class="qual-video-card">
+          <div class="video-corner-badge">
+            <span class="badge-main qual-badge-main">Adapting to Different Camera Setups</span>
+          </div>
+          <div class="video-speed-badge">1.25×</div>
+          <video class="qual-single-video" muted playsinline preload="none"></video>
+        </div>
+
+        <div class="thumb-dock-wrap">
+          <div class="thumb-dock" role="tablist" aria-label="Qualitative Real-World Franka Demonstrations">
+            <button class="thumb-item is-active" type="button"
+                    data-src="static/videos/franka/01_camera_setups.mp4?v=8"
+                    data-title="Adapting to Different Camera Setups"
+                    data-speed="1.25×">
+              <img src="static/images/thumbs/franka_01_camera_setups.webp?v=8" alt="Adapting to Different Camera Setups">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-src="static/videos/franka/02_select_target.mp4?v=8"
+                    data-title="Selecting the Target among Distractors"
+                    data-speed="1.5×">
+              <img src="static/images/thumbs/franka_02_select_target.webp?v=8" alt="Selecting the Target among Distractors">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-src="static/videos/franka/03_diverse_shapes.mp4?v=8"
+                    data-title="Grasping Objects of Different Shapes"
+                    data-speed="1.7×">
+              <img src="static/images/thumbs/franka_03_diverse_shapes.webp?v=8" alt="Grasping Objects of Different Shapes">
+              <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
+            </button>
+
+            <button class="thumb-item" type="button"
+                    data-src="static/videos/franka/04_place_location.mp4?v=8"
+                    data-title="Placing Objects in Different Locations"
+                    data-speed="1.85×">
+              <img src="static/images/thumbs/franka_04_place_location.webp?v=8" alt="Placing Objects in Different Locations">
               <span class="thumb-progress"><span class="thumb-progress-fill"></span></span>
             </button>
           </div>
@@ -608,6 +684,6 @@
 
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <script defer src="static/js/index.js?v=6"></script>
+  <script defer src="static/js/index.js?v=8"></script>
 </body>
 </html>

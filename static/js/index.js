@@ -120,6 +120,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var speedBadges = Array.prototype.slice.call(showcase.querySelectorAll('.video-speed-badge'));
     var shiftTitleEl = showcase.querySelector('.manip-shift-title');
     var shiftEnvEl = showcase.querySelector('.manip-env-pill');
+    var navPillEl = showcase.querySelector('.nav-task-pill');
+    var navPromptEl = showcase.querySelector('.nav-task-prompt');
+    var navAnswerEl = showcase.querySelector('.nav-task-answer');
     var thumbs = Array.prototype.slice.call(showcase.querySelectorAll('.thumb-item'));
     var cards = Array.prototype.slice.call(showcase.querySelectorAll('.dual-video-card'));
 
@@ -129,6 +132,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var inViewport = true;
     var userPaused = false;
     var loadToken = 0;
+    var activeStages = null;
 
     function playBothIfAllowed() {
       if (!inViewport || userPaused) {
@@ -181,6 +185,29 @@ document.addEventListener('DOMContentLoaded', function () {
         shiftEnvEl.classList.toggle('is-real', envText.toLowerCase().indexOf('real') !== -1);
       }
 
+      if (navPillEl && btn.hasAttribute('data-task-pill')) {
+        navPillEl.textContent = btn.getAttribute('data-task-pill');
+        var tType = btn.getAttribute('data-task-type') || 'nav';
+        navPillEl.classList.toggle('is-eqa', tType === 'eqa');
+        navPillEl.classList.toggle('is-patrol', tType === 'patrol');
+      }
+      if (navPromptEl && btn.hasAttribute('data-task-prompt')) {
+        navPromptEl.textContent = btn.getAttribute('data-task-prompt');
+      }
+      if (navAnswerEl && btn.hasAttribute('data-task-answer')) {
+        navAnswerEl.textContent = btn.getAttribute('data-task-answer');
+      }
+      activeStages = null;
+      if (btn.hasAttribute('data-task-stages')) {
+        activeStages = btn.getAttribute('data-task-stages').split('|').map(function (seg) {
+          var idx = seg.indexOf(':');
+          return {
+            t: parseFloat(seg.slice(0, idx)) || 0,
+            label: seg.slice(idx + 1)
+          };
+        });
+      }
+
       loadToken += 1;
       var myToken = loadToken;
 
@@ -219,6 +246,17 @@ document.addEventListener('DOMContentLoaded', function () {
         var activeFill = thumbs[activeIndex] ? thumbs[activeIndex].querySelector('.thumb-progress-fill') : null;
         if (activeFill) {
           activeFill.style.transform = 'scaleX(' + ratio.toFixed(3) + ')';
+        }
+        if (activeStages && navAnswerEl) {
+          var curLabel = activeStages[0].label;
+          for (var si = 0; si < activeStages.length; si++) {
+            if (leftVideo.currentTime >= activeStages[si].t) {
+              curLabel = activeStages[si].label;
+            }
+          }
+          if (navAnswerEl.textContent !== curLabel) {
+            navAnswerEl.textContent = curLabel;
+          }
         }
         if (rightVideo.readyState >= 2 && Math.abs(leftVideo.currentTime - rightVideo.currentTime) > 0.22) {
           try {
@@ -459,6 +497,115 @@ document.addEventListener('DOMContentLoaded', function () {
 
     selectAttnScene(0);
   }
+
+  // 2.5 Initialize Standalone Qualitative Real-World Manipulation Showcase (#showcase-franka)
+  var qualShowcases = document.querySelectorAll('.single-demo-showcase');
+  qualShowcases.forEach(function (showcase) {
+    var video = showcase.querySelector('.qual-single-video');
+    var card = showcase.querySelector('.qual-video-card');
+    var titleEl = showcase.querySelector('.qual-demo-title');
+    var badgeEl = showcase.querySelector('.qual-badge-main');
+    var speedEl = showcase.querySelector('.video-speed-badge');
+    var thumbs = Array.prototype.slice.call(showcase.querySelectorAll('.thumb-item'));
+
+    if (!video || thumbs.length === 0) return;
+
+    var activeIdx = 0;
+    var inView = true;
+    var paused = false;
+    var loadTok = 0;
+
+    function playQualIfAllowed() {
+      if (!inView || paused) {
+        video.pause();
+        return;
+      }
+      var p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+
+    function selectQualThumb(idx) {
+      if (idx < 0 || idx >= thumbs.length) return;
+      activeIdx = idx;
+      paused = false;
+      showcase.classList.remove('is-user-paused');
+
+      thumbs.forEach(function (b, i) {
+        b.classList.toggle('is-active', i === idx);
+        var fill = b.querySelector('.thumb-progress-fill');
+        if (fill) fill.style.transform = i === idx ? 'scaleX(0.08)' : 'scaleX(0)';
+      });
+
+      var btn = thumbs[idx];
+      var src = btn.getAttribute('data-src');
+      var ttl = btn.getAttribute('data-title') || '';
+      var spd = btn.getAttribute('data-speed') || '1×';
+      var poster = btn.querySelector('img') ? btn.querySelector('img').getAttribute('src') : '';
+
+      if (titleEl) titleEl.textContent = ttl;
+      if (badgeEl) badgeEl.textContent = ttl;
+      if (speedEl) speedEl.textContent = spd;
+      if (poster) video.setAttribute('poster', poster);
+
+      loadTok += 1;
+      var myTok = loadTok;
+      video.pause();
+      video.src = src;
+      video.load();
+      video.addEventListener('canplay', function () {
+        if (myTok !== loadTok) return;
+        video.currentTime = 0;
+        playQualIfAllowed();
+      }, { once: true });
+    }
+
+    video.addEventListener('timeupdate', function () {
+      var dur = video.duration;
+      if (dur && isFinite(dur) && dur > 0) {
+        var ratio = Math.min(1, Math.max(0.08, video.currentTime / dur));
+        var fill = thumbs[activeIdx] ? thumbs[activeIdx].querySelector('.thumb-progress-fill') : null;
+        if (fill) fill.style.transform = 'scaleX(' + ratio.toFixed(3) + ')';
+      }
+    });
+
+    video.addEventListener('ended', function () {
+      video.currentTime = 0;
+      playQualIfAllowed();
+    });
+
+    thumbs.forEach(function (btn, idx) {
+      btn.addEventListener('click', function () {
+        if (idx === activeIdx && paused) {
+          paused = false;
+          showcase.classList.remove('is-user-paused');
+          playQualIfAllowed();
+          return;
+        }
+        selectQualThumb(idx);
+      });
+    });
+
+    if (card) {
+      card.addEventListener('click', function () {
+        paused = !paused;
+        showcase.classList.toggle('is-user-paused', paused);
+        if (paused) video.pause();
+        else playQualIfAllowed();
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var qObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          inView = entry.isIntersecting;
+          playQualIfAllowed();
+        });
+      }, { threshold: 0.2 });
+      qObs.observe(showcase);
+    }
+
+    selectQualThumb(0);
+  });
 
   // 3. Render LaTeX Math in Method Overview Caption via KaTeX if loaded
   if (typeof renderMathInElement === 'function') {
