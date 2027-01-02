@@ -560,22 +560,17 @@
           </div>
         </div>
 
-        <div class="paper-figure-wrapper">
+        <figure class="paper-figure-wrapper">
           <img src="static/images/figures/figure1.webp"
                data-full-src="static/images/figures/figure1.png"
                alt="From visual observations to object-centric representations of the physical world"
                class="center-image zoomable-figure"
                loading="lazy">
-        </div>
-
-        <div class="columns is-centered">
-          <div class="column is-four-fifths">
-            <p class="figure-caption has-text-justified">
-              <b>From visual observations to object-centric representations of the physical world.</b>
-              Unlike prevailing geometry-anchored pipelines (<b>a</b>) that reconstruct dense 3D points or voxels before extracting objects, biological vision (<b>b</b>) organizes raw sensory observations directly into structured <em>object files</em> through recurrent dorsal–ventral interaction. Following this principle, <b>UNO</b> (<b>c</b>) takes objects themselves as anchors—alternating cross-view binding (E step) and context-enriched refinement (M step) to build unified object tokens that serve directly as clues across 3D detection, navigation, embodied QA, and robotic manipulation (<b>d</b>).
-            </p>
-          </div>
-        </div>
+          <figcaption class="figure-caption has-text-justified">
+            <b>From visual observations to object-centric representations of the physical world.</b>
+            Unlike prevailing geometry-anchored pipelines (<b>a</b>) that reconstruct dense 3D points or voxels before extracting objects, biological vision (<b>b</b>) organizes raw sensory observations directly into structured <em>object files</em> through recurrent dorsal–ventral interaction. Following this principle, <b>UNO</b> (<b>c</b>) takes objects themselves as anchors—alternating cross-view binding (E step) and context-enriched refinement (M step) to build unified object tokens that serve directly as clues across 3D detection, navigation, embodied QA, and robotic manipulation (<b>d</b>).
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -617,27 +612,20 @@
           </div>
         </div>
 
-        <div class="paper-figure-wrapper">
+        <figure class="paper-figure-wrapper">
           <img src="static/images/figures/figure2.webp"
                data-full-src="static/images/figures/figure2.png"
                alt="Framework overview of UNO"
                class="center-image zoomable-figure"
                loading="lazy">
-        </div>
-
-        <div class="columns is-centered">
-          <div class="column is-four-fifths">
-            <div class="level-set has-text-justified">
-              <p class="figure-caption has-text-justified">
-                <b>Framework overview of UNO.</b>
-                <b>a</b>, UNO first builds a scene visual context $\mathcal{C}$ from $N$ unposed RGB images and generates 2D object proposals $\mathcal{P}$ on the image plane of each view. A learned expectation–maximization (EM) procedure then uses object tokens $\mathbf{z}_m$ as anchors to fuse observations across views, alternating between estimating the binding $\mathcal{A}^{(r)}$ and updating the token set $\mathcal{Z}^{(r)}$ in round $r$.
-                <b>b</b>, At initialization (<i>top</i>), the Geometry–Semantic Cross-View Binding (GSCB) module combines geometric correspondence, semantic similarity and proposal reliability to group 2D proposals that depict the same object across views. GSCB initializes each group into one token $\mathbf{z}_m^{(0)}$, allowing the number of tokens to adapt to the scene. In each E step (<i>bottom</i>), GSCB uses the current tokens $\mathcal{Z}^{(r-1)}$ to estimate where each object appears across views. The resulting binding priors $\mathcal{A}^{(r)}$ favor patches in the predicted object regions while preserving access to the surrounding context.
-                <b>c</b>, In the M step (<i>top</i>), the Object-guided Adaptive Retrieval and Refinement (OARR) module lets tokens exchange information through self-attention before retrieving evidence from the scene visual context $\mathcal{C}$. Guided by the binding priors, OARR learns how to weight patches within each view and fuse evidence across views to update each token. Each updated token $\mathbf{z}_m^{(r)}$ anchors the next E step, allowing recurrent processing to refine both the selection of visual evidence and the object representation. During inference (<i>bottom</i>), a gain head predicts the improvement in 3D localization accuracy $\widehat{\Delta}^{(r)}_m$ from one further round, and refinement of each object stops once $\widehat{\Delta}^{(r)}_m &lt; \gamma$, within at most six rounds.
-                <b>d</b>, During training, UNO predicts an oriented 3D bounding box $\mathbf{B}_m$ from each token and uses box annotations for spatial supervision. Each token also encodes the object's category and attributes such as color and material, enabling their direct prediction. When needed, UNO queries the scene visual context $\mathcal{C}$ to infer inter-object relations. Crucially, the same object tokens can be integrated directly into downstream policies through a simple linear projection.
-              </p>
-            </div>
-          </div>
-        </div>
+          <figcaption class="figure-caption has-text-justified">
+            <b>Framework overview of UNO.</b>
+            <b>a</b>, UNO first builds a scene visual context $\mathcal{C}$ from $N$ unposed RGB images and generates 2D object proposals $\mathcal{P}$ on the image plane of each view. A learned expectation–maximization (EM) procedure then uses object tokens $\mathbf{z}_m$ as anchors to fuse observations across views, alternating between estimating the binding $\mathcal{A}^{(r)}$ and updating the token set $\mathcal{Z}^{(r)}$ in round $r$.
+            <b>b</b>, At initialization (<i>top</i>), the Geometry–Semantic Cross-View Binding (GSCB) module combines geometric correspondence, semantic similarity and proposal reliability to group 2D proposals that depict the same object across views. GSCB initializes each group into one token $\mathbf{z}_m^{(0)}$, allowing the number of tokens to adapt to the scene. In each E step (<i>bottom</i>), GSCB uses the current tokens $\mathcal{Z}^{(r-1)}$ to estimate where each object appears across views. The resulting binding priors $\mathcal{A}^{(r)}$ favor patches in the predicted object regions while preserving access to the surrounding context.
+            <b>c</b>, In the M step (<i>top</i>), the Object-guided Adaptive Retrieval and Refinement (OARR) module lets tokens exchange information through self-attention before retrieving evidence from the scene visual context $\mathcal{C}$. Guided by the binding priors, OARR learns how to weight patches within each view and fuse evidence across views to update each token. Each updated token $\mathbf{z}_m^{(r)}$ anchors the next E step, allowing recurrent processing to refine both the selection of visual evidence and the object representation. During inference (<i>bottom</i>), a gain head predicts the improvement in 3D localization accuracy $\widehat{\Delta}^{(r)}_m$ from one further round, and refinement of each object stops once $\widehat{\Delta}^{(r)}_m &lt; \gamma$, within at most six rounds.
+            <b>d</b>, During training, UNO predicts an oriented 3D bounding box $\mathbf{B}_m$ from each token and uses box annotations for spatial supervision. Each token also encodes the object's category and attributes such as color and material, enabling their direct prediction. When needed, UNO queries the scene visual context $\mathcal{C}$ to infer inter-object relations. Crucially, the same object tokens can be integrated directly into downstream policies through a simple linear projection.
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
