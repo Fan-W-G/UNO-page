@@ -747,12 +747,12 @@ body {
 /* ==========================================================================
    Abstract, Teaser, Contributions, Method Overview & BibTeX
    ========================================================================== */
-.contributions-list {
+.content .contributions-list {
   text-align: justify;
   list-style-position: outside;
   font-size: 16px;
   list-style-type: disc;
-  margin-left: 1.5em;
+  margin-left: 0;
 }
 
 .contributions-list li {
@@ -760,8 +760,12 @@ body {
   line-height: 1.58;
 }
 
+.container.paper-text,
 .paper-figure-wrapper {
   max-width: 920px;
+}
+
+.paper-figure-wrapper {
   margin: 0.75rem auto 0.75rem;
 }
 
